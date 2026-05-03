@@ -1,0 +1,21 @@
+services:
+  vyakyarth_embedding:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vyakyarth-embedding-api:latest
+    container_name: vyakyarth-embedding-api
+    ports:
+      - "${HOST_PORT:-5069}:5069"
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+      HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:-}
+      EMBEDDING_MODEL_ID: ${EMBEDDING_MODEL_ID:-krutrim-ai-labs/Vyakyarth}
+      TORCH_NUM_THREADS: ${TORCH_NUM_THREADS:-}
+      USE_IPEX: ${USE_IPEX:-0}
+    volumes:
+      - huggingface_cache:/cache/huggingface
+    restart: unless-stopped
+
+volumes:
+  huggingface_cache:

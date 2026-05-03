@@ -1,0 +1,1 @@
+# Vyakyarth embedding FastAPI package
